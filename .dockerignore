@@ -1,0 +1,24 @@
+# Allowlist build context; secrets, evidence, tests, Git and caches never enter it.
+**
+!Dockerfile
+!.dockerignore
+!global.json
+!Directory.Build.props
+!Directory.Packages.props
+!FinCore.slnx
+!src/
+!src/**
+!database/
+!database/**
+**/bin/
+**/obj/
+**/.local/
+**/.env
+**/.env.*
+**/secrets.json
+**/*.pfx
+**/*.p12
+**/*.pem
+**/*.key
+**/*.log
+**/*.zip

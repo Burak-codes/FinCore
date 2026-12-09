@@ -1,0 +1,15 @@
+{
+  "Migrations": [
+    "20261203004109_InitialManagement",
+    "20261203111557_FinancialEngine",
+    "20261203112916_FinancialFiniteBounds",
+    "20261203120514_ReportingDateIndex"
+  ],
+  "PendingModelChanges": false,
+  "SqlSha256": "39B4C26C455EE307C7D2AAAB1091276268566A77FD1DAA0190AC419F3524B6F0",
+  "ConnectedToDatabase": false,
+  "EmbeddedSql": [
+    "Yui.FinancialFiniteProtection.sql",
+    "Yui.FinancialProtection.sql"
+  ]
+}

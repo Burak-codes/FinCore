@@ -1,0 +1,56 @@
+{
+  "Passed": true,
+  "Baseline": 250,
+  "Final": 250,
+  "NameMapping": "FinCore.* -> Yui.* for identity comparison only",
+  "Missing": [],
+  "Extra": [],
+  "Counts": [
+    {
+      "Phase": "baseline",
+      "Kind": "integration",
+      "Total": 177,
+      "Executed": 177,
+      "Passed": 177,
+      "Failed": 0,
+      "Skipped": 0,
+      "Sha256": "9DFCCBBA5B1524A71FD23E6CB8D3846192DD155A768A38A772DB0B2D038599E9"
+    },
+    {
+      "Phase": "baseline",
+      "Kind": "unit",
+      "Total": 73,
+      "Executed": 73,
+      "Passed": 73,
+      "Failed": 0,
+      "Skipped": 0,
+      "Sha256": "4CA9F134855AB02242A70236C7171983394402F7C2B99CB190DE71413A9DA5F6"
+    },
+    {
+      "Phase": "final",
+      "Kind": "integration",
+      "Total": 177,
+      "Executed": 177,
+      "Passed": 177,
+      "Failed": 0,
+      "Skipped": 0,
+      "Sha256": "719B74A83039A7EE4CBD989DB2265D63B8075DE37AA590EFC6360F0E67A0FE38"
+    },
+    {
+      "Phase": "final",
+      "Kind": "unit",
+      "Total": 73,
+      "Executed": 73,
+      "Passed": 73,
+      "Failed": 0,
+      "Skipped": 0,
+      "Sha256": "DABE7893D2287BA9D20BF6C024E0B9FAD8C42CFC11781484ECCC253881D0FFF2"
+    }
+  ],
+  "Originals": "Raw source TRX retained under ignored TestResults",
+  "Sanitization": "Only local project path and user/machine metadata in copies",
+  "NewAssertions": [
+    "Swagger info.title FinCore",
+    "AccountNumber legacy YUI+32hex"
+  ]
+}

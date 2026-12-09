@@ -1,0 +1,38 @@
+# Public review/reference contract; not complete automated CI enforcement.
+schema_version: 1
+task: FINCORE_PUBLIC_SNAPSHOT
+authority:
+  project: docs/project-requirements.md
+  workflow: ENGINEERING_GUIDE.md
+  architecture: docs/architecture.md
+required_context:
+  - AGENTS.md
+  - docs/invariants.md
+  - docs/acceptance-tests.md
+  - docs/status.md
+recorded_evidence:
+  directory: docs/evidence/rebranding
+  tests: {integration: 177, unit: 73, passed: 250, failed: 0, skipped: 0}
+  acceptance: {met: 45, unmet: 0, unverified: 6}
+  new_test_run: false
+checks:
+  - id: SDK
+    command: dotnet --version
+    expected: '10.0.404'
+  - id: RESTORE
+    command: dotnet restore FinCore.slnx --locked-mode --source https://api.nuget.org/v3/index.json --disable-parallel -m:1 -nr:false
+  - id: BUILD
+    command: dotnet build FinCore.slnx --no-restore -m:1 -nr:false -p:UseSharedCompilation=false
+  - id: REFERENCES
+    command: pwsh ./scripts/Test-VerificationContract.ps1
+    limitation: Bounded reference/status validation only.
+  - id: TESTS
+    command: pwsh ./scripts/Invoke-RebrandingVerification.ps1 -Stage Tests
+    approval: Requires initialized isolated test target and explicit testhost/DB permission.
+    effects: Adds synthetic records; no cleanup.
+invariants: [INV-01, INV-02, INV-03, INV-04, INV-05, INV-06, INV-07, INV-08, INV-09, INV-10, INV-11, INV-12, INV-13, INV-14, INV-15, INV-16, INV-17, INV-18]
+unverified: [REQ-T15, REQ-E01, REQ-E03, REQ-E07, REQ-E08, REQ-E09]
+restrictions:
+  - No automatic migration, bootstrap, cleanup, resource creation, publication or credential rotation.
+  - No real financial data or credentials in source, logs or screenshots.
+  - Preserve physical compatibility IDs and fixed target/role/marker guards.

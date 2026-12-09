@@ -1,0 +1,84 @@
+{
+  "Passed": true,
+  "Target": "127.0.0.1:5080",
+  "Environment": "test",
+  "Database": "yui_test",
+  "Requests": [
+    {
+      "Mode": "Development",
+      "Method": "GET",
+      "Path": "/api/v1/health/live",
+      "Expected": 200,
+      "Actual": 200
+    },
+    {
+      "Mode": "Development",
+      "Method": "GET",
+      "Path": "/api/v1/health/ready",
+      "Expected": 200,
+      "Actual": 200
+    },
+    {
+      "Mode": "Development",
+      "Method": "GET",
+      "Path": "/swagger/index.html",
+      "Expected": 200,
+      "Actual": 200
+    },
+    {
+      "Mode": "Development",
+      "Method": "GET",
+      "Path": "/swagger/v1/swagger.json",
+      "Expected": 200,
+      "Actual": 200
+    },
+    {
+      "Mode": "Development",
+      "Method": "GET",
+      "Path": "/api/v1/accounts",
+      "Expected": 401,
+      "Actual": 401
+    },
+    {
+      "Mode": "Production",
+      "Method": "GET",
+      "Path": "/api/v1/health/live",
+      "Expected": 200,
+      "Actual": 200
+    },
+    {
+      "Mode": "Production",
+      "Method": "GET",
+      "Path": "/api/v1/health/ready",
+      "Expected": 200,
+      "Actual": 200
+    },
+    {
+      "Mode": "Production",
+      "Method": "GET",
+      "Path": "/swagger/index.html",
+      "Expected": 404,
+      "Actual": 404
+    },
+    {
+      "Mode": "Production",
+      "Method": "GET",
+      "Path": "/swagger/v1/swagger.json",
+      "Expected": 404,
+      "Actual": 404
+    },
+    {
+      "Mode": "Production",
+      "Method": "GET",
+      "Path": "/api/v1/accounts",
+      "Expected": 401,
+      "Actual": 401
+    }
+  ],
+  "SwaggerTitle": "FinCore — Financial Transaction System",
+  "FinancialAmountMetadata": "required number/decimal numeric100",
+  "DatabaseWrites": false,
+  "CreatedDockerResources": false,
+  "Logs": "Not persisted; memory only",
+  "ProcessesStopped": true
+}

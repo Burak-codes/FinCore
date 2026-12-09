@@ -1,0 +1,7 @@
+{
+  "Command": "dotnet test FinCore.slnx --no-build --no-restore --logger console;verbosity=minimal --logger trx --results-directory TestResults/rebranding-final -m:1 -nr:false",
+  "StartedUtc": "2026-12-09T08:34:07.9885082Z",
+  "ExitCode": 0,
+  "Output": "PROJECT_ROOT\\tests\\FinCore.IntegrationTests\\bin\\Debug\\net10.0\\FinCore.IntegrationTests.dll (.NETCoreApp,Version=v10.0) için test çalıştırması\r\nToplam 1 test dosyası belirtilen desenle eşleşti.\r\n\r\nBaşarılı!  - Başarısız:     0, Başarılı:   177, Atlanan:     0, Toplam:   177, Süre: 28 s - FinCore.IntegrationTests.dll (net10.0)\r\nSonuç Dosyası: PROJECT_ROOT\\TestResults\\rebranding-final\\LOCAL_USER_LOCAL_HOST_2026-12-09_11_34_10_net10.0.trx\r\nPROJECT_ROOT\\tests\\FinCore.UnitTests\\bin\\Debug\\net10.0\\FinCore.UnitTests.dll (.NETCoreApp,Version=v10.0) için test çalıştırması\r\nToplam 1 test dosyası belirtilen desenle eşleşti.\r\n\r\nBaşarılı!  - Başarısız:     0, Başarılı:    73, Atlanan:     0, Toplam:    73, Süre: 170 ms - FinCore.UnitTests.dll (net10.0)\r\nSonuç Dosyası: PROJECT_ROOT\\TestResults\\rebranding-final\\LOCAL_USER_LOCAL_HOST_2026-12-09_11_34_39_net10.0.trx",
+  "SecretMatches": false
+}

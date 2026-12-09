@@ -1,0 +1,7 @@
+{
+  "Command": "dotnet build FinCore.slnx --no-restore -m:1 -nr:false -p:UseSharedCompilation=false",
+  "StartedUtc": "2026-12-09T08:32:06.1786183Z",
+  "ExitCode": 0,
+  "Output": "  FinCore.Domain -> PROJECT_ROOT\\src\\FinCore.Domain\\bin\\Debug\\net10.0\\FinCore.Domain.dll\r\n  FinCore.Application -> PROJECT_ROOT\\src\\FinCore.Application\\bin\\Debug\\net10.0\\FinCore.Application.dll\r\n  FinCore.Infrastructure -> PROJECT_ROOT\\src\\FinCore.Infrastructure\\bin\\Debug\\net10.0\\FinCore.Infrastructure.dll\r\n  FinCore.Api -> PROJECT_ROOT\\src\\FinCore.Api\\bin\\Debug\\net10.0\\FinCore.Api.dll\r\n  FinCore.IntegrationTests -> PROJECT_ROOT\\tests\\FinCore.IntegrationTests\\bin\\Debug\\net10.0\\FinCore.IntegrationTests.dll\r\n  FinCore.UnitTests -> PROJECT_ROOT\\tests\\FinCore.UnitTests\\bin\\Debug\\net10.0\\FinCore.UnitTests.dll\r\n\r\nOluşturma başarılı oldu.\r\n    0 Uyarı\r\n    0 Hata\r\n\r\nGeçen Süre 00:00:12.23",
+  "SecretMatches": false
+}

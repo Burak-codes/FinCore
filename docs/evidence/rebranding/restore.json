@@ -1,0 +1,7 @@
+{
+  "Command": "dotnet restore FinCore.slnx --locked-mode --source https://api.nuget.org/v3/index.json --disable-parallel -m:1 -nr:false",
+  "StartedUtc": "2026-12-09T08:31:56.8094462Z",
+  "ExitCode": 0,
+  "Output": "  Geri yüklenecek projeler belirleniyor...\r\n  PROJECT_ROOT\\tests\\FinCore.IntegrationTests\\FinCore.IntegrationTests.csproj geri yüklendi (289 ms içinde).\r\n  PROJECT_ROOT\\src\\FinCore.Infrastructure\\FinCore.Infrastructure.csproj geri yüklendi (95 ms içinde).\r\n  PROJECT_ROOT\\tests\\FinCore.UnitTests\\FinCore.UnitTests.csproj geri yüklendi (2 ms içinde).\r\n  PROJECT_ROOT\\src\\FinCore.Application\\FinCore.Application.csproj geri yüklendi (1 ms içinde).\r\n  PROJECT_ROOT\\src\\FinCore.Api\\FinCore.Api.csproj geri yüklendi (4 ms içinde).\r\n  PROJECT_ROOT\\src\\FinCore.Domain\\FinCore.Domain.csproj geri yüklendi (0,7 ms içinde).",
+  "SecretMatches": false
+}

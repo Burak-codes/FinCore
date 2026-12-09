@@ -1,0 +1,31 @@
+{
+  "Passed": true,
+  "Image": "fincore-rebranding:verify",
+  "ImageId": "sha256:9785144fce1b48eb1f3fe8e8db8b526984e3d3e6fb09f0ece67891dca8f3fc2c",
+  "Linux": {
+    "linux": true,
+    "culture": "",
+    "localTimezone": "UTC",
+    "reportingTimezone": "Europe/Istanbul",
+    "istanbulMidnightUtc": "2023-12-31T21:00:00Z"
+  },
+  "User": "1654:1654",
+  "Entrypoint": [
+    "dotnet",
+    "FinCore.Api.dll"
+  ],
+  "Healthcheck": [
+    "CMD",
+    "dotnet",
+    "FinCore.Api.dll",
+    "--health-check"
+  ],
+  "DockerDatabaseAccess": false,
+  "SecretMounts": 0,
+  "VolumeMounts": 0,
+  "PublishedPorts": 0,
+  "Network": "none",
+  "ContainerRemovalApproved": true,
+  "LiveDockerHttp": "UNVERIFIED; no DB-backed container was started",
+  "TemporaryContainerRemoved": true
+}

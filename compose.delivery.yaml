@@ -1,0 +1,76 @@
+name: yui-delivery-verify
+x-application: &application
+  image: yui-delivery:task010
+  platform: linux/amd64
+  user: "1654:1654"
+  read_only: true
+  tmpfs:
+    - /tmp:rw,noexec,nosuid,size=32m
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  environment:
+    Yui__Environment: delivery
+    Yui__Root: /app
+    ASPNETCORE_ENVIRONMENT: Production
+    ASPNETCORE_HTTP_PORTS: "8080"
+    LANG: tr_TR.UTF-8
+    TZ: UTC
+  networks: [delivery]
+services:
+  delivery-db:
+    image: postgres:18.7-bookworm@sha256:e7213419f07ddec4185ba84d357ab644cf19c52e7ef95ac59ff37cb6c8e1c763
+    platform: linux/amd64
+    container_name: yui-delivery-postgres
+    environment:
+      POSTGRES_USER: yui_bootstrap
+      POSTGRES_DB: yui_delivery
+      POSTGRES_PASSWORD_FILE: /run/secrets/admin
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    volumes:
+      - delivery-data:/var/lib/postgresql
+      - ./database/bootstrap.sh:/docker-entrypoint-initdb.d/10-yui.sh:ro
+      - ./database/assign-password.bash:/opt/yui/assign-password.bash:ro
+    secrets:
+      - {source: db-admin, target: admin}
+      - {source: db-migration, target: migration}
+      - {source: runtime-password, target: runtime}
+    networks: [delivery]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U yui_bootstrap -d yui_delivery"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+  api:
+    <<: *application
+    container_name: yui-delivery-api
+    build: {context: ., dockerfile: Dockerfile}
+    ports: ["127.0.0.1:5081:8080"]
+    depends_on:
+      delivery-db: {condition: service_healthy}
+    secrets:
+      - {source: runtime-password, target: /app/.local/secrets/delivery-runtime}
+      - {source: jwt-key, target: /app/.local/secrets/delivery-jwt-key}
+  bootstrap:
+    <<: *application
+    profiles: [tools]
+    command: [--bootstrap-admin]
+    healthcheck: {disable: true}
+    depends_on:
+      delivery-db: {condition: service_healthy}
+    secrets:
+      - {source: runtime-password, target: /app/.local/secrets/delivery-runtime}
+      - {source: jwt-key, target: /app/.local/secrets/delivery-jwt-key}
+      - {source: admin-login, target: /app/.local/secrets/delivery-admin-login}
+      - {source: admin-password, target: /app/.local/secrets/delivery-admin-password}
+networks:
+  delivery: {name: yui-delivery-verify_net}
+volumes:
+  delivery-data: {name: yui-delivery-verify_data}
+secrets:
+  db-admin: {file: ./.local/delivery/secrets/db-admin}
+  db-migration: {file: ./.local/delivery/secrets/db-migration}
+  runtime-password: {file: ./.local/delivery/secrets/delivery-runtime}
+  jwt-key: {file: ./.local/delivery/secrets/delivery-jwt-key}
+  admin-login: {file: ./.local/delivery/secrets/delivery-admin-login}
+  admin-password: {file: ./.local/delivery/secrets/delivery-admin-password}

@@ -1,0 +1,79 @@
+name: yui-db
+services:
+  dev-db:
+    image: postgres:18.7-bookworm@sha256:e7213419f07ddec4185ba84d357ab644cf19c52e7ef95ac59ff37cb6c8e1c763
+    platform: linux/amd64
+    container_name: yui-dev-postgres
+    environment:
+      POSTGRES_USER: yui_bootstrap
+      POSTGRES_DB: yui_dev
+      POSTGRES_PASSWORD_FILE: /run/secrets/admin
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - dev-data:/var/lib/postgresql
+      - ./database/bootstrap.sh:/docker-entrypoint-initdb.d/10-yui.sh:ro
+      - ./database/assign-password.bash:/opt/yui/assign-password.bash:ro
+    secrets:
+      - source: dev-admin
+        target: admin
+      - source: dev-migration
+        target: migration
+      - source: dev-runtime
+        target: runtime
+    networks: [dev]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U yui_bootstrap -d yui_dev"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+  test-db:
+    image: postgres:18.7-bookworm@sha256:e7213419f07ddec4185ba84d357ab644cf19c52e7ef95ac59ff37cb6c8e1c763
+    platform: linux/amd64
+    container_name: yui-test-postgres
+    environment:
+      POSTGRES_USER: yui_bootstrap
+      POSTGRES_DB: yui_test
+      POSTGRES_PASSWORD_FILE: /run/secrets/admin
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - test-data:/var/lib/postgresql
+      - ./database/bootstrap.sh:/docker-entrypoint-initdb.d/10-yui.sh:ro
+      - ./database/assign-password.bash:/opt/yui/assign-password.bash:ro
+    secrets:
+      - source: test-admin
+        target: admin
+      - source: test-migration
+        target: migration
+      - source: test-runtime
+        target: runtime
+    networks: [test]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U yui_bootstrap -d yui_test"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+networks:
+  dev: {}
+  test: {}
+volumes:
+  dev-data: {}
+  test-data: {}
+secrets:
+  dev-admin:
+    file: ./.local/secrets/dev-admin
+  dev-migration:
+    file: ./.local/secrets/dev-migration
+  dev-runtime:
+    file: ./.local/secrets/dev-runtime
+  test-admin:
+    file: ./.local/secrets/test-admin
+  test-migration:
+    file: ./.local/secrets/test-migration
+  test-runtime:
+    file: ./.local/secrets/test-runtime

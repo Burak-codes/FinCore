@@ -1,0 +1,12 @@
+{
+  "Command": "node scripts/Test-DeliveryImage.cjs (saved image config and decompressed layer tar content; no extraction)",
+  "Passed": true,
+  "entries": 5614,
+  "layers": 6,
+  "knownSecretMatches": 0,
+  "jwtMatches": 0,
+  "unexpectedFiles": [],
+  "imageArchiveBytes": 104105984,
+  "imageArchiveSha256": "ed7d59f1d3ef2356ea3782be7ff0ab680b05e57abf273c0bfd0aeba86bc3800c",
+  "limitation": "Known local values and literal JWT patterns; no exhaustive arbitrary-secret or vulnerability guarantee"
+}

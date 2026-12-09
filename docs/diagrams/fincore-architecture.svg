@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1040" viewBox="0 0 1440 1040" role="img" aria-labelledby="title desc">
+  <title id="title">FinCore — Financial Transaction System architecture</title>
+  <desc id="desc">A layered modular monolith. Solid arrows indicate project references: API to Application and Infrastructure; Application to Domain; Infrastructure to Application and Domain. Domain has no application-project dependencies. Dashed teal arrows indicate client HTTP requests and Infrastructure PostgreSQL I/O. Verification is recorded evidence, not a live dashboard.</desc>
+  <defs>
+    <marker id="code-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#52617b"/></marker>
+    <marker id="runtime-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#087f83"/></marker>
+    <style>
+      text{font-family:Segoe UI,Arial,sans-serif;fill:#192b45}
+      .kicker{font-size:15px;font-weight:700;letter-spacing:2px;fill:#41618b}
+      .heading{font-size:43px;font-weight:750}
+      .subtitle{font-size:20px;fill:#53647a}
+      .name{font-size:25px;font-weight:700}
+      .body{font-size:18px;fill:#43556e}
+      .small{font-size:16px;fill:#53647a}
+      .tag{font-size:14px;font-weight:700;letter-spacing:1.2px}
+      .label{font-size:15px;fill:#53647a}
+      .card{fill:#fff;stroke:#ccd6e2;stroke-width:1.5}
+      .code{fill:none;stroke:#52617b;stroke-width:2.2;marker-end:url(#code-arrow)}
+      .runtime{fill:none;stroke:#087f83;stroke-width:2.5;stroke-dasharray:8 6;marker-end:url(#runtime-arrow)}
+    </style>
+  </defs>
+  <rect width="1440" height="1040" rx="24" fill="#f5f8fc"/>
+  <rect x="0" y="0" width="1440" height="9" fill="#087f83"/>
+  <text x="64" y="59" class="kicker">AI-ASSISTED ENGINEERING · SYNTHETIC TRY</text>
+  <text x="64" y="115" class="heading">FinCore</text>
+  <text x="270" y="113" font-size="29" fill="#53647a">Financial Transaction System</text>
+  <text x="64" y="155" class="subtitle">One backend application. Four project layers. Explicit financial and authorization boundaries.</text>
+  <line x1="64" y1="188" x2="1376" y2="188" stroke="#d7dfe9"/>
+
+  <!-- Actual project-reference graph; runtime interactions use a separate line style. -->
+  <rect class="card" x="64" y="240" width="410" height="175" rx="14"/>
+  <rect x="64" y="240" width="410" height="7" rx="3" fill="#355caa"/>
+  <text x="88" y="278" class="tag" fill="#355caa">COMPOSITION ROOT</text>
+  <text x="88" y="315" class="name">FinCore.Api</text>
+  <text x="88" y="350" class="body">Controllers · DTOs · middleware</text>
+  <text x="88" y="380" class="body">JWT / policies · Swagger · DI wiring</text>
+
+  <rect class="card" x="570" y="240" width="365" height="175" rx="14"/>
+  <rect x="570" y="240" width="365" height="7" rx="3" fill="#355caa"/>
+  <text x="594" y="278" class="tag" fill="#355caa">USE-CASE CONTRACTS</text>
+  <text x="594" y="315" class="name">FinCore.Application</text>
+  <text x="594" y="350" class="body">IManagement · IFinance · IReporting</text>
+  <text x="594" y="380" class="body">Requests · results · report contracts</text>
+
+  <rect class="card" x="1040" y="240" width="336" height="175" rx="14"/>
+  <rect x="1040" y="240" width="336" height="7" rx="3" fill="#7c5bb2"/>
+  <text x="1064" y="278" class="tag" fill="#7c5bb2">INDEPENDENT CORE</text>
+  <text x="1064" y="315" class="name">FinCore.Domain</text>
+  <text x="1064" y="350" class="body">Entities · exact monetary rules</text>
+  <text x="1064" y="380" class="body">Financial state / value rules</text>
+
+  <path class="code" d="M474 300H570"/>
+  <path class="code" d="M935 300H1040"/>
+  <path class="code" d="M474 365H520V565H570"/>
+  <text x="535" y="452" class="label">wires</text>
+  <text x="535" y="473" class="label">adapters</text>
+
+  <rect x="64" y="520" width="410" height="175" rx="14" fill="#eaf6f6" stroke="#b9d9da" stroke-width="1.5"/>
+  <text x="88" y="558" class="tag" fill="#087f83">LOCAL HTTP CLIENTS</text>
+  <text x="88" y="596" class="name">Swagger UI / API clients</text>
+  <text x="88" y="631" class="body">Customers · Admin management</text>
+  <text x="88" y="661" class="body">Swagger in Development only</text>
+  <path class="runtime" d="M245 520V415"/>
+  <text x="266" y="464" class="label">HTTP / JSON</text>
+
+  <rect class="card" x="570" y="520" width="365" height="175" rx="14"/>
+  <rect x="570" y="520" width="365" height="7" rx="3" fill="#355caa"/>
+  <text x="594" y="558" class="tag" fill="#355caa">CONCRETE ADAPTERS</text>
+  <text x="594" y="596" class="name">FinCore.Infrastructure</text>
+  <text x="594" y="631" class="body">Identity · EF Core / Npgsql</text>
+  <text x="594" y="661" class="body">Financial engine · reporting queries</text>
+  <path class="code" d="M752 520V415"/>
+  <text x="768" y="464" class="label">implements interfaces</text>
+  <path class="code" d="M935 552H990V365H1040"/>
+
+  <rect x="1040" y="520" width="336" height="175" rx="14" fill="#eaf6f6" stroke="#b9d9da" stroke-width="1.5"/>
+  <text x="1064" y="558" class="tag" fill="#087f83">PERSISTENCE</text>
+  <text x="1064" y="596" class="name">PostgreSQL 18</text>
+  <text x="1064" y="631" class="body">Accounts · financial records · Identity</text>
+  <text x="1064" y="661" class="body">Constraints · grants · transactions</text>
+  <path class="runtime" d="M935 630H1040"/>
+  <text x="955" y="613" class="label">SQL</text>
+
+  <path class="code" d="M64 746H112"/>
+  <text x="126" y="751" class="small">Project reference</text>
+  <path class="runtime" d="M350 746H398"/>
+  <text x="412" y="751" class="small">Runtime interaction</text>
+  <text x="750" y="751" class="small">Solid arrows point toward the referenced project.</text>
+
+  <rect x="64" y="788" width="1312" height="104" rx="14" fill="#192b45"/>
+  <text x="88" y="823" font-size="16" font-weight="700" style="fill:#81d8d3">FINANCIAL CORRECTNESS BY DESIGN</text>
+  <text x="88" y="853" font-size="19" style="fill:#fff">Atomic writes · deterministic row locks · scoped idempotency · protected terminal records</text>
+  <text x="88" y="878" font-size="16" style="fill:#c9d7e8">Reporting and reconciliation use read-only snapshots. Migration identity is separate from runtime.</text>
+
+  <text x="64" y="937" font-size="22" font-weight="700">250 / 250 tests passed</text>
+  <text x="64" y="968" class="small">177 integration + 73 unit · recorded verification, 9 Dec 2026</text>
+  <text x="818" y="937" font-size="22" font-weight="700">45 MET / 6 UNVERIFIED</text>
+  <text x="818" y="968" class="small">Clean setup / deployment replay and performance remain open.</text>
+  <text x="64" y="1010" font-size="15" style="fill:#607188">AI assisted the engineering workflow. No LLM / RAG runtime feature. No production-readiness claim.</text>
+</svg>
